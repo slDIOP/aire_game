@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxjwbm1swbh70"]
+
+[ext_resource type="Script" uid="uid://cf5daollydofl" path="res://scripts/bullet.gd" id="1_7x54u"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_bullet"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bullet"]
+radius = 0.2
+
+[node name="Bullet" type="Area3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_7x54u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_bullet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_bullet")

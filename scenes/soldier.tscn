@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://d0qwjnrnxsprc"]
+
+[ext_resource type="Script" uid="uid://4oa7x1vy3sdt" path="res://scripts/soldier.gd" id="1_kc46g"]
+[ext_resource type="AudioStream" uid="uid://dmcpvrmeakcxs" path="res://sounds/348162__djfroyd__laser-one-shot-3.wav" id="2_q2rr1"]
+[ext_resource type="PackedScene" uid="uid://cjcg7btn1cgxk" path="res://scifi_soldier_character_low-poly/scene.gltf" id="3_2oslh"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_soldier"]
+radius = 0.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_soldier"]
+radius = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detection"]
+radius = 3.0
+
+[node name="Soldier" type="CharacterBody3D" groups=["soldier"]]
+script = ExtResource("1_kc46g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_soldier")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_soldier")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_detection")
+
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 2.5
+autostart = true
+
+[node name="ShootSound2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_q2rr1")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="Sketchfab_Scene" parent="Node3D" instance=ExtResource("3_2oslh")]
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

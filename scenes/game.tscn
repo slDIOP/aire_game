@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqnr2a0ahhxhy"]
+
+[ext_resource type="Script" uid="uid://bh5nov5u7jawb" path="res://scripts/game.gd" id="1_0h7jv"]
+[ext_resource type="PackedScene" uid="uid://djwgp7hpgadmn" path="res://scenes/player.tscn" id="2_kv8xu"]
+[ext_resource type="PackedScene" uid="uid://c13s5tn5xm7l8" path="res://scenes/hud.tscn" id="3_mr7ge"]
+
+[sub_resource type="Environment" id="Environment_8q7sp"]
+background_mode = 1
+background_color = Color(0.529412, 0.807843, 0.921569, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="Game" type="Node3D" groups=["game_manager"]]
+script = ExtResource("1_0h7jv")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8q7sp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("2_kv8xu")]
+
+[node name="HUD" parent="." instance=ExtResource("3_mr7ge")]
+
+[node name="SoldierSpawnTimer" type="Timer" parent="."]
+one_shot = true
