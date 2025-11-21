@@ -3,6 +3,7 @@
 export.cfg
 export_presets.cfg
 *.translation
+.godot/
 
 # Mono-specific ignores
 .mono/
